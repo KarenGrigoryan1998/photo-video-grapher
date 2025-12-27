@@ -1,0 +1,174 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply font-sans antialiased text-white bg-dark-950;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-sans font-bold;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center px-6 py-3 text-sm font-bold text-white uppercase tracking-wide transition-all duration-300 rounded-lg bg-gradient-to-r from-primary-500 via-primary-600 to-blue-600 hover:from-primary-400 hover:via-primary-500 hover:to-blue-500 hover:shadow-lg hover:shadow-primary-500/40 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 focus:ring-offset-dark-900;
+  }
+  
+  .btn-secondary {
+    @apply inline-flex items-center justify-center px-6 py-3 text-sm font-bold uppercase tracking-wide transition-all duration-300 border-2 rounded-lg text-white border-white/30 hover:bg-white/10 hover:border-white/50 focus:outline-none focus:ring-2 focus:ring-white/50 focus:ring-offset-2 focus:ring-offset-dark-900;
+  }
+  
+  .btn-accent {
+    @apply inline-flex items-center justify-center px-6 py-3 text-sm font-bold text-dark-900 uppercase tracking-wide transition-all duration-300 rounded-lg bg-gradient-to-r from-accent-400 to-accent-500 hover:from-accent-300 hover:to-accent-400 hover:shadow-lg hover:shadow-accent-500/40 focus:outline-none focus:ring-2 focus:ring-accent-500 focus:ring-offset-2 focus:ring-offset-dark-900;
+  }
+  
+  .section-padding {
+    @apply px-4 py-16 md:px-6 md:py-24 lg:py-32;
+  }
+  
+  .container-custom {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+  
+  .gradient-text {
+    @apply text-transparent bg-clip-text bg-gradient-to-r from-primary-400 via-blue-400 to-accent-400;
+  }
+  
+  .gradient-text-reverse {
+    @apply text-transparent bg-clip-text bg-gradient-to-r from-accent-400 via-accent-500 to-primary-400;
+  }
+  
+  .card-dark {
+    @apply bg-dark-900/50 backdrop-blur-sm border border-dark-700/50 rounded-2xl transition-all duration-300 hover:border-primary-500/30 hover:bg-dark-800/50;
+  }
+  
+  .card-hover {
+    @apply transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:shadow-primary-500/10;
+  }
+  
+  .glass-dark {
+    @apply bg-dark-900/80 backdrop-blur-md border border-dark-700/50;
+  }
+  
+  .section-dark {
+    @apply bg-dark-950;
+  }
+  
+  .section-darker {
+    @apply bg-dark-900;
+  }
+
+  .floating-contact-btn {
+    @apply w-12 h-12 rounded-full border border-dark-700/60 shadow-xl flex items-center justify-center text-white transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 focus:ring-offset-dark-950;
+    background: radial-gradient(120% 120% at 30% 20%, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.02)), rgba(17, 24, 39, 0.8);
+    backdrop-filter: blur(10px);
+    position: relative;
+    overflow: hidden;
+    will-change: transform;
+  }
+
+  .floating-contact-btn:hover {
+    transform: translateY(-2px) scale(1.04);
+    filter: saturate(1.15);
+  }
+
+  .floating-contact-btn:active {
+    transform: translateY(0) scale(0.96);
+  }
+
+  .floating-contact-btn::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at center, rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0) 55%);
+    opacity: 0;
+    transform: scale(0.7);
+    transition: opacity 240ms ease, transform 240ms ease;
+    pointer-events: none;
+  }
+
+  .floating-contact-btn:active::after {
+    opacity: 1;
+    transform: scale(1.25);
+  }
+
+  .floating-contact-btn--phone {
+    @apply hover:border-primary-500/50;
+    animation: floating-contact-float 3.6s ease-in-out infinite;
+  }
+
+  .floating-contact-btn--whatsapp {
+    @apply hover:border-accent-500/50;
+    animation: floating-contact-float 3.6s ease-in-out infinite;
+    animation-delay: 0.45s;
+  }
+}
+
+@keyframes floating-contact-float {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35);
+  }
+  50% {
+    transform: translateY(-3px) scale(1.03);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .floating-contact-btn,
+  .floating-contact-btn:hover,
+  .floating-contact-btn:active,
+  .floating-contact-btn::after {
+    transition: none !important;
+  }
+
+  .floating-contact-btn--phone,
+  .floating-contact-btn--whatsapp {
+    animation: none !important;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  
+  .animate-on-scroll {
+    @apply opacity-0 translate-y-8;
+  }
+  
+  .animate-on-scroll.visible {
+    @apply opacity-100 translate-y-0 transition-all duration-700;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-dark-900;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-dark-700 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-dark-600;
+}
+
+/* Selection color */
+::selection {
+  @apply bg-primary-500/30 text-primary-200;
+}
